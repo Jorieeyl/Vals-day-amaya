@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter for Bestie 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* Reset & body */
+body, html {
+    margin:0; padding:0; font-family:'Poppins',sans-serif; overflow-x:hidden;
+}
+
+/* INTRO PAGE */
+#intro {
+    position:fixed; top:0; left:0; width:100%; height:100%;
+    background: linear-gradient(135deg,#89f7fe,#66a6ff); /* biru gradient */
+    display:flex; justify-content:center; align-items:center; flex-direction:column;
+    color:white; text-align:center; z-index:9999;
+}
+#intro h1 {
+    font-family:'Playfair Display', serif;
+    font-size:48px;
+    margin-bottom:20px;
+}
+#intro button {
+    padding:15px 40px; border:none; border-radius:40px;
+    background:white; color:#1e3a8a; font-weight:bold; cursor:pointer;
+    transition:0.3s;
+}
+#intro button:hover { transform:scale(1.1); background:#d0e7ff; }
+
+/* MAIN PAGE */
+#main {
+    display:none;
+    min-height:100vh;
+    background: linear-gradient(135deg,#89f7fe,#66a6ff);
+    display:flex; justify-content:center; align-items:center;
+}
+
+.container {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(20px);
+    border-radius: 25px;
+    padding:40px 30px;
+    max-width:600px;
+    text-align:center;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    color:white;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size:36px;
+    margin-bottom:20px;
+}
+
+p {
+    line-height:1.7;
+    font-size:16px;
+    text-align:left;
+}
+
+button.heart-btn {
+    margin-top:30px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background: #d0e7ff; /* tombol biru muda */
+    color: #1e3a8a;      /* teks biru tua */
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+button.heart-btn:hover { transform:scale(1.1); background:#a0cfff; }
+
+/* Floating hearts */
+.heart {
+    color:white;
+    font-size:24px;
+    animation: floatUp 5s linear infinite;
+    position: absolute;
+}
+
+@keyframes floatUp {
+    0% {transform: translateY(0) rotate(0deg); opacity:0;}
+    20% {opacity:1;}
+    100% {transform: translateY(-100vh) rotate(360deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <h1>Open Letter 💌</h1>
+    <button id="enterBtn">Klik untuk buka</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+    <div class="container">
+        <h1>💌 To My Loafs</h1>
+        <p>
+        Haii amayamaung,<br><br>
+
+        Aku cuma mau bilang makasih banget karena lu selalu ada di hidup aku. apaya gw cintalu bgt my istri,semngat menuju dewasa a.k.a coolyeah, jatinangor ladies gw. I don’t say this enough, but I really appreciate you more than you know.<br><br>
+
+        you’re not just my best friend, you’re my safe place.<br><br>
+
+        I hope di Valentine ini lu ngerasa dicintai, dihargai, dan disayang banget. And please remember, no matter what happens, I’m always here. 🤍
+        </p>
+        <button class="heart-btn" onclick="showHearts()">Send Some Love 💖</button>
+    </div>
+</div>
+
+<script>
+// SHOW MAIN PAGE
+document.getElementById("enterBtn").addEventListener("click",function(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("main").style.display="flex";
+});
+
+// HEART BUTTON
+function showHearts() {
+    for(let i=0;i<20;i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML="❤️";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=Math.random()*15+15+"px";
+        document.body.appendChild(heart);
+        setTimeout(()=>{heart.remove()},5000);
+    }
+}
+</script>
+
+</body>
+</html>
